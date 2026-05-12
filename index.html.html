@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Archivio Schede Nautiche</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <h1>Archivio schede</h1>
+          <p>Schede stampate, compilazione e recupero.</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="newCardBtn" class="primary">Nuova scheda</button>
+        <label class="button">
+          Carica scheda
+          <input id="imageInput" type="file" accept="image/*,.pdf" hidden>
+        </label>
+        <button id="saveBtn">Salva</button>
+        <button id="printBtn">Stampa</button>
+        <button id="scanBtn">Scansiona</button>
+      </div>
+
+      <div class="archive-tools">
+        <button id="exportBtn">Esporta archivio</button>
+        <label class="button subtle">
+          Importa archivio
+          <input id="importInput" type="file" accept="application/json" hidden>
+        </label>
+      </div>
+
+      <section>
+        <h2>Schede salvate</h2>
+        <input id="archiveSearch" class="archive-search" type="search" placeholder="Cerca per numero carta">
+        <div id="archiveList" class="archive-list"></div>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <section class="topbar">
+        <div>
+          <span id="statusText">Scheda nuova</span>
+          <strong id="cardTitle">Mardografico</strong>
+        </div>
+        <button id="deleteBtn" class="danger">Elimina scheda</button>
+      </section>
+
+      <section class="sheet-shell">
+        <form id="cardForm" class="sheet">
+          <div class="sheet-header">
+            <div class="field big">
+              <label>Mardografico</label>
+              <input name="mardografico" value="TARANTO">
+            </div>
+            <div class="field number">
+              <label>Numero della carta e serv. idrog. edit.</label>
+              <input name="numeroCarta" value="153 - 1:5000">
+            </div>
+            <div class="field small">
+              <label>Idrografia</label>
+              <input name="idrografia" value="Ie">
+            </div>
+          </div>
+
+          <div class="title-row">
+            <label>Titolo</label>
+            <textarea name="titolo" rows="2">PORTO DI TARANTO - STAZIONE NAVALE - ED. 2011</textarea>
+          </div>
+
+          <div class="columns">
+            <div class="column">
+              <h3>Sostituzioni</h3>
+              <textarea name="sostituzioni" rows="14"></textarea>
+            </div>
+            <div class="column">
+              <h3>Correzioni</h3>
+              <textarea name="correzioni" rows="14"></textarea>
+            </div>
+          </div>
+
+          <div class="notes">
+            <label>Nota</label>
+            <textarea name="note" rows="4">Nella colonna sostituzioni specificare sempre se si tratta di nuova edizione con grandi correzioni, oppure di nuova edizione originale.</textarea>
+          </div>
+        </form>
+      </section>
+
+      <section class="source-panel">
+        <div class="source-header">
+          <div>
+            <h2>Scheda caricata</h2>
+            <p>Usala come riferimento per trasformare le scritte a penna in testo digitato nei campi della scheda.</p>
+          </div>
+          <div class="source-actions">
+            <button id="rotateLeftBtn" type="button">Ruota a sinistra</button>
+            <button id="rotateRightBtn" type="button">Ruota a destra</button>
+          </div>
+        </div>
+        <div>
+          <p id="scanStatus" class="scan-status"></p>
+        </div>
+        <img id="sourcePreview" alt="Anteprima scheda caricata">
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
